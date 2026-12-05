@@ -23,7 +23,9 @@ jobs:
           token: ${{ secrets.RELEASE_TOKEN || github.token }}
       - name: Bump version
         id: bump
-        run: scripts/bump-version.sh "${{ inputs.bump }}"
+        env:
+          BUMP: ${{ inputs.bump }}
+        run: scripts/bump-version.sh "$BUMP"
       - name: Open pull request
         env:
           GH_TOKEN: ${{ secrets.RELEASE_TOKEN || github.token }}
